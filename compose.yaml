@@ -1,1 +1,10 @@
-services: { }
+services:
+  postgres:
+    container_name: course_api
+    image: postgres
+    ports:
+      - 5432:5432
+    environment:
+      - POSTGRES_USER=admin
+      - POSTGRES_PASSWORD=admin
+      - POSTGRES_DB=courses
