@@ -1,22 +1,17 @@
 package br.com.devpiologo.coursesapi.modules.course.dto;
 
-import br.com.devpiologo.coursesapi.modules.course.entities.CategoryEntity;
 import jakarta.validation.constraints.NotBlank;
-import jakarta.validation.constraints.NotNull;
-import jakarta.validation.constraints.Size;
 import lombok.Data;
-
-import java.util.List;
-import java.util.UUID;
 
 @Data
 public class CreateCourseDTO {
 
-    @NotBlank
+    @NotBlank(message = "O campo [name] é obrigatório")
     private String name;
 
-    @NotNull
-    @Size(min = 1)
-    private List<UUID> categoryIds;
+    @NotBlank(message = "O campo [category] é obrigatório")
+    private String category;
 
+    @NotBlank(message = "O campo [professor] é obrigatório")
+    private String professor;
 }

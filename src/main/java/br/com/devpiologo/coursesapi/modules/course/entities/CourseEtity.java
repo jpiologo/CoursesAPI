@@ -1,16 +1,21 @@
 package br.com.devpiologo.coursesapi.modules.course.entities;
 
 import jakarta.persistence.*;
+import lombok.AllArgsConstructor;
+import lombok.Builder;
 import lombok.Data;
+import lombok.NoArgsConstructor;
 import org.hibernate.annotations.CreationTimestamp;
 import org.hibernate.annotations.UpdateTimestamp;
 
 import java.util.Date;
-import java.util.List;
 import java.util.UUID;
 
 @Data
 @Entity(name = "course")
+@Builder
+@NoArgsConstructor
+@AllArgsConstructor
 public class CourseEtity {
 
     @Id
@@ -19,13 +24,9 @@ public class CourseEtity {
 
     private String name;
 
-    @ManyToMany
-    @JoinTable(
-            name = "course_categories",
-            joinColumns = @JoinColumn(name = "course_id"),
-            inverseJoinColumns = @JoinColumn(name = "category_id")
-    )
-    private List<CategoryEntity> categories;
+    private String category;
+
+    private String professor;
 
     private Boolean active;
 
